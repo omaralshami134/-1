@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>منظم وقت الدراسة</title>
+    <style>
+        body {
+            font-family: "Cairo", Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input, select {
+            flex: 1;
+        }
+
+        button {
+            background: #4facfe;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background: #f1f1f1;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .delete {
+            background: #e74c3c;
+        }
+
+        .delete:hover {
+            background: #c0392b;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 منظم وقت الدراسة</h1>
+
+    <div class="form-group">
+        <input type="text" id="subject" placeholder="اسم المادة">
+        <input type="time" id="time">
+        <select id="day">
+            <option value="">اختر اليوم</option>
+            <option>السبت</option>
+            <option>الأحد</option>
+            <option>الاثنين</option>
+            <option>الثلاثاء</option>
+            <option>الأربعاء</option>
+            <option>الخميس</option>
+            <option>الجمعة</option>
+        </select>
+        <button onclick="addTask()">إضافة</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>المادة</th>
+                <th>الوقت</th>
+                <th>اليوم</th>
+                <th>حذف</th>
+            </tr>
+        </thead>
+        <tbody id="taskTable"></tbody>
+    </table>
+
+    <footer>
+        تم التصميم باحترافية لتنظيم وقت دراستك ⏳
+    </footer>
+</div>
+
+<script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function renderTasks() {
+        const table = document.getElementById("taskTable");
+        table.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+            table.innerHTML += `
+                <tr>
+                    <td>${task.subject}</td>
+                    <td>${task.time}</td>
+                    <td>${task.day}</td>
+                    <td>
+                        <button class="delete" onclick="deleteTask(${index})">حذف</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function addTask() {
+        const subject = document.getElementById("subject").value;
+        const time = document.getElementById("time").value;
+        const day = document.getElementById("day").value;
+
+        if (subject === "" || time === "" || day === "") {
+            alert("من فضلك أدخل جميع البيانات");
+            return;
+        }
+
+        tasks.push({ subject, time, day });
+        renderTasks();
+
+        document.getElementById("subject").value = "";
+        document.getElementById("time").value = "";
+        document.getElementById("day").value = "";
+    }
+
+    function deleteTask(index) {
+        tasks.splice(index, 1);
+        renderTasks();
+    }
+
+    renderTasks();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظم وقت الدراسة</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Cairo", Arial, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select, button {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    flex: 1;
+}
+
+button {
+    background: #4facfe;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00c6ff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.delete {
+    background: #e74c3c;
+}
+
+.timer {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 40px;
+    margin: 15px 0;
+    color: #333;
+}
+
+.timer-buttons button {
+    margin: 5px;
+    min-width: 100px;
+}
+
+/* موبايل */
+@media (max-width: 600px) {
+    .timer-display {
+        font-size: 32px;
+    }
+
+    th, td {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- عنوان -->
+    <div class="card">
+        <h1>📚 منظم وقت الدراسة</h1>
+    </div>
+
+    <!-- إضافة مهمة -->
+    <div class="card">
+        <h2>➕ إضافة مادة</h2>
+        <div class="form-group">
+            <input type="text" id="subject" placeholder="اسم المادة">
+            <input type="time" id="time">
+            <select id="day">
+                <option value="">اليوم</option>
+                <option>السبت</option>
+                <option>الأحد</option>
+                <option>الاثنين</option>
+                <option>الثلاثاء</option>
+                <option>الأربعاء</option>
+                <option>الخميس</option>
+                <option>الجمعة</option>
+            </select>
+            <button onclick="addTask()">إضافة</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>المادة</th>
+                    <th>الوقت</th>
+                    <th>اليوم</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="taskTable"></tbody>
+        </table>
+    </div>
+
+    <!-- المؤقت -->
+    <div class="card timer">
+        <h2>⏱️ مؤقّت المذاكرة</h2>
+        <div class="timer-display" id="timer">25:00</div>
+        <div class="timer-buttons">
+            <button onclick="startTimer()">ابدأ</button>
+            <button onclick="resetTimer()">إعادة</button>
+        </div>
+        <p>نظام بومودورو: 25 دقيقة مذاكرة</p>
+    </div>
+
+</div>
+
+<script>
+/* المهام */
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function renderTasks() {
+    const table = document.getElementById("taskTable");
+    table.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${task.subject}</td>
+            <td>${task.time}</td>
+            <td>${task.day}</td>
+            <td><button class="delete" onclick="deleteTask(${index})">حذف</button></td>
+        </tr>`;
+    });
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function addTask() {
+    const subject = subjectInput.value;
+    const time = timeInput.value;
+    const day = dayInput.value;
+
+    if (!subject || !time || !day) {
+        alert("يرجى إدخال جميع البيانات");
+        return;
+    }
+
+    tasks.push({subject, time, day});
+    renderTasks();
+
+    subjectInput.value = "";
+    timeInput.value = "";
+    dayInput.value = "";
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    renderTasks();
+}
+
+const subjectInput = document.getElementById("subject");
+const timeInput = document.getElementById("time");
+const dayInput = document.getElementById("day");
+
+renderTasks();
+
+/* المؤقت */
+let duration = 25 * 60;
+let timerInterval;
+
+function startTimer() {
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+        duration--;
+        updateTimer();
+
+        if (duration <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            alert("انتهى وقت المذاكرة 👏");
+        }
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    duration = 25 * 60;
+    updateTimer();
+}
+
+function updateTimer() {
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+    document.getElementById("timer").innerText =
+        `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+}
+
+updateTimer();
+</script>
+
+</body>
+</html>
